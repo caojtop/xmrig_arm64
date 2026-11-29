@@ -3,7 +3,7 @@ name: Auto Build XMRig ARM64 (cron + manual)
 # 每6小时检查一次官方最新 release（可改成 '0 3 * * *' 每天凌晨3点）
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '3 3 * * 3'
   workflow_dispatch:   # 手动触发
 
 jobs:
