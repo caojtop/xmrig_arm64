@@ -59,7 +59,7 @@ jobs:
       - name: Cache xmrig dependencies
         id: cache-deps                     # 给这一步加个 id
         if: steps.check.outputs.already_built == 'false'
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: scripts/deps
           key: xmrig-deps-${{ runner.os }}-${{ hashFiles('scripts/build_deps.sh') }}
@@ -120,7 +120,7 @@ jobs:
         env:
           TAG: ${{ steps.latest.outputs.latest_tag }}
           GH_TOKEN: ${{ github.token }}
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG }}
           name: ARM64 Build - ${{ env.TAG }}
